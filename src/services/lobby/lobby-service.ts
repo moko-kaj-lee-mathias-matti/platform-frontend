@@ -4,6 +4,7 @@ import type { Game } from "@/models/game/game";
 import type { Lobby } from "@/models/lobby/lobby";
 import type { Player } from "@/models/lobby/player";
 import { environment } from "@/config.ts";
+import { Status } from "@/models/lobby/status";
 
 const BASE_URL = environment.sessionService;
 
@@ -45,6 +46,10 @@ export function isPlayerInLobby(user: string, lobby: Lobby): boolean {
             `Cannot check if user with id '${user}' is in lobby with id '${lobby.id}'`,
         );
     }
+}
+
+export function lobbyShouldStart(lobby: Lobby): boolean {
+    return lobby.status === Status.Started;
 }
 
 export function isUserOwner(user: string, lobby: Lobby): boolean {

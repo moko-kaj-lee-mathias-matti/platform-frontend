@@ -3,16 +3,17 @@ import LoadingState from "@/components/state/loading";
 import FriendsPage from "@/routes/friends/friends";
 import IncomingRequestsPage from "@/routes/friends/incoming";
 import OutgoingRequestsPage from "@/routes/friends/outgoing";
+import GamePage from "@/routes/game/game";
+import LibraryGamePage from "@/routes/library/game";
 import LibraryPage from "@/routes/library/library";
 import LobbyPage from "@/routes/lobby/lobby";
 import ProfilePage from "@/routes/profile/profile";
+import StoreGamePage from "@/routes/store/game";
 import StorePage from "@/routes/store/store";
 import { useAuthStore } from "@/stores/auth-store";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router";
 import { Toaster } from "sonner";
-import LibraryGamePage from "@/routes/library/game";
-import StoreGamePage from "@/routes/store/game";
 
 const client = new QueryClient();
 
@@ -40,6 +41,7 @@ function App() {
                         />
 
                         <Route path="/lobby/:id" element={<LobbyPage />} />
+                        <Route path="/lobby/:id/game" element={<GamePage />} />
 
                         <Route path="/profile" element={<ProfilePage />} />
 

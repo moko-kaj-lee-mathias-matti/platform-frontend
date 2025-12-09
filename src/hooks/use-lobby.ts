@@ -4,7 +4,10 @@ import { type Subscription } from "rxjs";
 import type { Lobby } from "@/models/lobby/lobby";
 import { watchLobby } from "@/services/lobby/socket-service";
 import { useSocketStore } from "@/stores/socket-store";
-import { isPlayerInLobby } from "@/services/lobby/lobby-service";
+import {
+    isPlayerInLobby,
+    lobbyShouldStart,
+} from "@/services/lobby/lobby-service";
 import { useNavigate } from "react-router";
 
 export function useLobby(lobbyId?: string | null, userId?: string | null) {
@@ -41,6 +44,7 @@ export function useLobby(lobbyId?: string | null, userId?: string | null) {
             next: (lobby) => {
                 queryClient.setQueryData<Lobby>(["lobby", lobbyId], lobby);
                 if (!isPlayerInLobby(userId, lobby)) navigate("/library");
+                if (lobbyShouldStart(lobby)) console.log("starting");
 
                 if (isFirst) {
                     isFirst = false;

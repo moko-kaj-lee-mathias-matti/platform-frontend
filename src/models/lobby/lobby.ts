@@ -5,7 +5,7 @@ import type { Bot } from "@/models/profile/bot";
 export interface Lobby {
     id: string;
     gameId: string;
-    startedGameId: string;
+    startedGameId: string | null;
     ownerId: string;
     players: Player[];
     bot: Bot;

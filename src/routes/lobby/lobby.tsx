@@ -30,13 +30,10 @@ export default function LobbyPage() {
     const start = useMutation({
         mutationFn: async ({ lobby }: { lobby: string }) =>
             await startGame(lobby),
-        onSuccess: async (data) => {
-            if (!game) return;
+        onSuccess: async () => {
+            if (!lobby || !game) return;
             showToast("Lobby", "Starting...");
-
-            window.location.replace(
-                `${game.frontendUrl}${game.startEndpoint}/${data}`,
-            );
+            navigate(`/lobby/${lobby.id}/game`);
         },
         onError: (error: Error) => {
             showToast("Lobby", error.message);
