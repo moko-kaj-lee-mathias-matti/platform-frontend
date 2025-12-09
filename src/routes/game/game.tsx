@@ -22,7 +22,7 @@ export default function GamePage() {
                     <iframe
                         ref={frame}
                         src={`${game.frontendUrl}/${game.name}/games/${lobby.startedGameId}`}
-                        className="rounded-lg h-88 bg-bg-3"
+                        className="rounded-lg h-screen bg-bg-3"
                         title={game.title}
                     ></iframe>
                 </Column>

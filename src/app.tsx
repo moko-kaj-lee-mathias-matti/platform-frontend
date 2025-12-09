@@ -14,55 +14,74 @@ import { useAuthStore } from "@/stores/auth-store";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router";
 import { Toaster } from "sonner";
+import ErrorState from "@/components/state/error";
+import { useProfile } from "./hooks/use-profile";
 
 const client = new QueryClient();
 
 function App() {
-    const initialized = useAuthStore((state) => state.initialized);
-    const token = useAuthStore((state) => state.token);
-
     return (
         <QueryClientProvider client={client}>
+            <Content />
+        </QueryClientProvider>
+    );
+}
+
+function Content() {
+    const initialized = useAuthStore((state) => state.initialized);
+    const { loading: profileLoading, error: profileError } = useProfile();
+
+    if (!initialized || profileLoading) {
+        return (
             <BrowserRouter>
                 <Auth />
-
-                {!initialized || !token ? (
-                    <LoadingState />
-                ) : (
-                    <Routes>
-                        <Route path="/" element={<Navigate to="/store" />} />
-                        <Route path="/store" element={<StorePage />} />
-                        <Route path="/store/:id" element={<StoreGamePage />} />
-
-                        <Route path="/library" element={<LibraryPage />} />
-                        <Route
-                            path="/library/:id"
-                            element={<LibraryGamePage />}
-                        />
-
-                        <Route path="/lobby/:id" element={<LobbyPage />} />
-                        <Route path="/lobby/:id/game" element={<GamePage />} />
-
-                        <Route path="/profile" element={<ProfilePage />} />
-
-                        <Route path="/friends" element={<FriendsPage />} />
-                        <Route
-                            path="/friends/requests/incoming"
-                            element={<IncomingRequestsPage />}
-                        />
-                        <Route
-                            path="/friends/requests/outgoing"
-                            element={<OutgoingRequestsPage />}
-                        />
-                    </Routes>
-                )}
-
-                <Toaster
-                    position="top-right"
-                    toastOptions={{ className: "z-200" }}
-                />
+                <LoadingState />
             </BrowserRouter>
-        </QueryClientProvider>
+        );
+    }
+
+    if (profileError) {
+        return (
+            <BrowserRouter>
+                <Auth />
+                <ErrorState />
+            </BrowserRouter>
+        );
+    }
+
+    return (
+        <BrowserRouter>
+            <Auth />
+
+            <Routes>
+                <Route path="/" element={<Navigate to="/store" />} />
+                <Route path="/store" element={<StorePage />} />
+                <Route path="/store/:id" element={<StoreGamePage />} />
+
+                <Route path="/library" element={<LibraryPage />} />
+                <Route path="/library/:id" element={<LibraryGamePage />} />
+
+                <Route path="/lobby/:id" element={<LobbyPage />} />
+                <Route path="/lobby/:id/game" element={<GamePage />} />
+
+                <Route path="/profile" element={<ProfilePage />} />
+
+                <Route path="/friends" element={<FriendsPage />} />
+                <Route
+                    path="/friends/requests/incoming"
+                    element={<IncomingRequestsPage />}
+                />
+                <Route
+                    path="/friends/requests/outgoing"
+                    element={<OutgoingRequestsPage />}
+                />
+            </Routes>
+
+            <Toaster
+                position="top-right"
+                toastOptions={{ className: "z-200" }}
+            />
+        </BrowserRouter>
     );
 }
 
